@@ -192,19 +192,9 @@ export function Toolbar({
   onRevealLetter, onRevealWord, onRevealAll,
   onClearWord, onCheckWord, onCheckAnswers,
   isDark, onToggleTheme, isComplete, gridRef,
-  onOpenSettings,
+  onOpenSettings, undoMessage, onUndo, onDismissUndo,
 }) {
-  const [showRevealConfirm, setShowRevealConfirm] = useState(false)
   const [copied, setCopied] = useState(false)
-
-  const handleRevealAll = useCallback(() => {
-    setShowRevealConfirm(true)
-  }, [])
-
-  const confirmRevealAll = useCallback(() => {
-    onRevealAll()
-    setShowRevealConfirm(false)
-  }, [onRevealAll])
 
   const handleDownload = useCallback(() => {
     downloadGridAsImage(gridRef, puzzle)
@@ -249,7 +239,7 @@ export function Toolbar({
         <button className="toolbar__btn toolbar__btn--primary" onClick={onCheckAnswers}>
           Check All
         </button>
-        <button className="toolbar__btn toolbar__btn--danger" onClick={handleRevealAll}>
+        <button className="toolbar__btn toolbar__btn--danger" onClick={onRevealAll}>
           Reveal All
         </button>
         <button className="toolbar__btn toolbar__btn--icon" onClick={handleDownload} title="Download as image" aria-label="Download as image">
@@ -278,32 +268,15 @@ export function Toolbar({
         </button>
       </div>
 
-      {showRevealConfirm && (
-        <div className="toolbar__confirm-overlay">
-          <div className="toolbar__confirm" role="alertdialog" aria-modal="true" aria-label="Reveal every answer?">
-            <p className="toolbar__confirm-title">Giving up already?</p>
-            <p className="toolbar__confirm-text">
-              This will reveal every answer. Your score will be forever haunted by this moment of weakness.
-            </p>
-            <div className="toolbar__confirm-actions">
-              <button
-                className="toolbar__btn"
-                autoFocus
-                onKeyDown={e => { if (e.key === 'Escape') setShowRevealConfirm(false) }}
-                onClick={() => setShowRevealConfirm(false)}
-              >
-                No, I've got this
-              </button>
-              <button
-                className="toolbar__btn toolbar__btn--danger"
-                onClick={confirmRevealAll}
-              >
-                Show me everything
-              </button>
-            </div>
+      <div className="toolbar__undo-region" role="status">
+        {undoMessage && (
+          <div className="toolbar__undo">
+            <span>{undoMessage}</span>
+            <button className="toolbar__btn" onClick={onUndo}>Undo</button>
+            <button className="toolbar__btn toolbar__btn--icon" onClick={onDismissUndo} aria-label="Dismiss">×</button>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {isComplete && (
         <div className="toolbar__complete">

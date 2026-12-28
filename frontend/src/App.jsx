@@ -146,6 +146,9 @@ function App() {
             onToggleTheme={toggleTheme}
             isComplete={crossword.isComplete}
             onOpenSettings={() => setShowSettings(true)}
+            undoMessage={crossword.undoMessage}
+            onUndo={crossword.undo}
+            onDismissUndo={crossword.dismissUndo}
           />
 
           <div className="app__puzzle">

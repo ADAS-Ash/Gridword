@@ -8,6 +8,8 @@ export function useCrossword() {
   const [revealedCells, setRevealedCells] = useState(new Set())
   const [checkedCells, setCheckedCells] = useState({})
   const [isComplete, setIsComplete] = useState(false)
+  // The board as it was before the last big change, so it can be put back.
+  const [undoState, setUndoState] = useState(null)
 
   const loadPuzzle = useCallback((data) => {
     setPuzzle(data)
@@ -21,7 +23,22 @@ export function useCrossword() {
     setRevealedCells(new Set())
     setCheckedCells({})
     setIsComplete(false)
+    setUndoState(null)
   }, [])
+
+  const remember = useCallback((message) => {
+    setUndoState({ message, userGrid, revealedCells, checkedCells })
+  }, [userGrid, revealedCells, checkedCells])
+
+  const undo = useCallback(() => {
+    if (!undoState) return
+    setUserGrid(undoState.userGrid)
+    setRevealedCells(undoState.revealedCells)
+    setCheckedCells(undoState.checkedCells)
+    setUndoState(null)
+  }, [undoState])
+
+  const dismissUndo = useCallback(() => setUndoState(null), [])
 
   const wordsAcross = useMemo(
     () => (puzzle?.words || []).filter(w => w.direction === 'across').sort((a, b) => a.number - b.number),
@@ -89,6 +106,7 @@ export function useCrossword() {
   }, [puzzle, selectedCell])
 
   const setCellValue = useCallback((row, col, value) => {
+    setUndoState(null)
     setUserGrid(prev => {
       const next = prev.map(r => [...r])
       next[row][col] = value.toUpperCase()
@@ -212,6 +230,7 @@ export function useCrossword() {
 
   const revealWord = useCallback(() => {
     if (!activeWord || !puzzle) return
+    remember('Word revealed.')
     setUserGrid(prev => {
       const next = prev.map(r => [...r])
       const newRevealed = new Set(revealedCells)
@@ -224,10 +243,11 @@ export function useCrossword() {
       setRevealedCells(newRevealed)
       return next
     })
-  }, [activeWord, puzzle, revealedCells])
+  }, [activeWord, puzzle, revealedCells, remember])
 
   const revealAll = useCallback(() => {
     if (!puzzle) return
+    remember('Every answer revealed. Giving up already?')
     const newGrid = puzzle.grid.map(row =>
       row.map(cell => cell === '#' ? '' : cell)
     )
@@ -242,10 +262,11 @@ export function useCrossword() {
     }
     setRevealedCells(newRevealed)
     setCheckedCells({})
-  }, [puzzle])
+  }, [puzzle, remember])
 
   const clearWord = useCallback(() => {
     if (!activeWord || !puzzle) return
+    remember('Word cleared.')
     setUserGrid(prev => {
       const next = prev.map(r => [...r])
       for (let i = 0; i < activeWord.length; i++) {
@@ -267,7 +288,7 @@ export function useCrossword() {
       return next
     })
     setSelectedCell({ row: activeWord.row, col: activeWord.col })
-  }, [activeWord, puzzle, revealedCells])
+  }, [activeWord, puzzle, revealedCells, remember])
 
   const checkWord = useCallback(() => {
     if (!activeWord || !puzzle) return
@@ -305,7 +326,10 @@ export function useCrossword() {
       }
     }
     setCheckedCells(results)
-    if (allCorrect) setIsComplete(true)
+    if (allCorrect) {
+      setIsComplete(true)
+      setUndoState(null)
+    }
   }, [puzzle, userGrid])
 
   return {
@@ -314,6 +338,6 @@ export function useCrossword() {
     loadPuzzle, selectCell, setCellValue, moveToNextCell, moveToNextEmptyInWord,
     moveToPrevCell, moveDirection, selectClue, selectNextClue, selectPrevClue,
     revealLetter, revealWord, revealAll, clearWord, checkWord, checkAnswers,
-    setDirection,
+    setDirection, undoMessage: undoState?.message ?? null, undo, dismissUndo,
   }
 }
