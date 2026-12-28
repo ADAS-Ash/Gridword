@@ -138,13 +138,13 @@
 }
 
 .settings-modal__btn--primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--action);
+  color: var(--on-action);
+  border-color: var(--action-line);
 }
 
 .settings-modal__btn--primary:hover {
-  background: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 @keyframes popIn {
