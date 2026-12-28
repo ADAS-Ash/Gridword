@@ -14,6 +14,7 @@ export function SupportBanner({ show }) {
         className="support-banner__close"
         onClick={() => setDismissed(true)}
         title="Dismiss"
+        aria-label="Dismiss"
       >
         &times;
       </button>

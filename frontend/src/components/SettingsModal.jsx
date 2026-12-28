@@ -45,6 +45,13 @@ export function SettingsModal({ open, onClose }) {
     if (open) setSettings(loadSettings())
   }, [open])
 
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
   if (!open) return null
 
   const handleSave = () => {
@@ -69,17 +76,17 @@ export function SettingsModal({ open, onClose }) {
 
   return (
     <div className="settings-overlay" onClick={onClose}>
-      <div className="settings-modal" onClick={e => e.stopPropagation()}>
+      <div className="settings-modal" role="dialog" aria-modal="true" aria-label="Settings" onClick={e => e.stopPropagation()}>
         <div className="settings-modal__header">
           <h2 className="settings-modal__title">Settings</h2>
-          <button className="settings-modal__close" onClick={onClose}>&times;</button>
+          <button className="settings-modal__close" onClick={onClose} aria-label="Close" autoFocus>&times;</button>
         </div>
 
         <div className="settings-modal__section">
-          <h3 className="settings-modal__subtitle">Bring Your Own Key</h3>
+          <h3 className="settings-modal__subtitle">Use your own key</h3>
           <p className="settings-modal__desc">
-            Provide your own API key for unlimited puzzle generation.
-            Keys are stored in your browser only and sent directly to the provider.
+            Use your own API key for unlimited puzzles. It's saved in this browser, and
+            goes through our server to the provider each time you make a puzzle.
           </p>
 
           <label className="settings-modal__label">
