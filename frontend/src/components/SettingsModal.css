@@ -55,7 +55,7 @@
 
 .settings-modal__subtitle {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 
@@ -126,7 +126,6 @@
 }
 
 .settings-modal__btn:hover {
-  transform: translateY(-1px);
 }
 
 .settings-modal__btn--secondary {
@@ -140,7 +139,7 @@
 
 .settings-modal__btn--primary {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 

@@ -1,72 +1,97 @@
+/* NaikLabs brand: claret, sky, cloud, and one yellow light (the lid in the logo). */
 :root {
-  --bg: #f8f9fa;
+  color-scheme: light;
+  --bg: #f3fafd;
   --bg-secondary: #ffffff;
-  --fg: #1a1a2e;
-  --fg-muted: #6c757d;
-  --border: #dee2e6;
+  --surface: #ffffff;
+  --fg: #3a0a1b;
+  --fg-muted: #6d5059;
+  --border: #dfd3d8;
   --cell-bg: #ffffff;
-  --cell-border: #999999;
-  --cell-selected: #a8d8ff;
-  --cell-highlighted: #d4edff;
-  --cell-correct: #d4edda;
-  --cell-incorrect: #f8d7da;
-  --cell-revealed: #fff3cd;
-  --clue-active: #e8f4fd;
-  --accent: #0066cc;
-  --accent-hover: #0052a3;
+  --cell-black: #6b1232;
+  --cell-border: #b89aa6;
+  --cell-selected: #a9d8f0;
+  --cell-highlighted: #dff1fa;
+  --cell-correct: #cfeadb;
+  --cell-incorrect: #f7d4d4;
+  --cell-revealed: #ffe9b3;
+  --clue-active: #dff1fa;
+  --accent: #6b1232;
+  --accent-hover: #560e28;
+  --on-accent: #f3fafd;
+  --danger: #b3261e;
   --button-bg: #ffffff;
-  --button-border: #dee2e6;
-  --button-hover: #e9ecef;
-  --shadow: rgba(0, 0, 0, 0.08);
+  --button-border: #dfd3d8;
+  --button-hover: #eef5f8;
+  --shadow: rgba(58, 10, 27, 0.08);
+  --bar: #6b1232;
+  --bar-line: #93385a;
+  --sky: #a9d8f0;
+  --cloud: #f3fafd;
   --radius: 8px;
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
+  --radius-card: 12px;
+  --font: 'Familjen Grotesk', Arial, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1117;
-    --bg-secondary: #161b22;
-    --fg: #e6edf3;
-    --fg-muted: #8b949e;
-    --border: #30363d;
-    --cell-bg: #1c2128;
-    --cell-border: #8b949e;
-    --cell-selected: #1a4a7a;
-    --cell-highlighted: #122d4f;
-    --cell-correct: #1a3a2a;
-    --cell-incorrect: #4a1a1a;
-    --cell-revealed: #3a2e1a;
-    --clue-active: #1a2d40;
-    --accent: #58a6ff;
-    --accent-hover: #79b8ff;
-    --button-bg: #21262d;
-    --button-border: #30363d;
-    --button-hover: #30363d;
+    color-scheme: dark;
+    --bg: #14161a;
+    --bg-secondary: #1f2228;
+    --surface: #1f2228;
+    --fg: #f3fafd;
+    --fg-muted: #a9b1bb;
+    --border: #323842;
+    --cell-bg: #1f2228;
+    --cell-black: #6b1232;
+    --cell-border: #4a525e;
+    --cell-selected: #2f6d8e;
+    --cell-highlighted: #25404f;
+    --cell-correct: #1e4a35;
+    --cell-incorrect: #5a2126;
+    --cell-revealed: #4f3d14;
+    --clue-active: #25404f;
+    --accent: #a9d8f0;
+    --accent-hover: #cfe9f7;
+    --on-accent: #6b1232;
+  --danger: #ff9b94;
+    --button-bg: #1f2228;
+    --button-border: #323842;
+    --button-hover: #2a2e36;
     --shadow: rgba(0, 0, 0, 0.3);
+    --bar: #14161a;
+    --bar-line: #323842;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0d1117;
-  --bg-secondary: #161b22;
-  --fg: #e6edf3;
-  --fg-muted: #8b949e;
-  --border: #30363d;
-  --cell-bg: #1c2128;
-  --cell-border: #8b949e;
-  --cell-selected: #1a4a7a;
-  --cell-highlighted: #122d4f;
-  --cell-correct: #1a3a2a;
-  --cell-incorrect: #4a1a1a;
-  --cell-revealed: #3a2e1a;
-  --clue-active: #1a2d40;
-  --accent: #58a6ff;
-  --accent-hover: #79b8ff;
-  --button-bg: #21262d;
-  --button-border: #30363d;
-  --button-hover: #30363d;
+  color-scheme: dark;
+  --bg: #14161a;
+  --bg-secondary: #1f2228;
+  --surface: #1f2228;
+  --fg: #f3fafd;
+  --fg-muted: #a9b1bb;
+  --border: #323842;
+  --cell-bg: #1f2228;
+  --cell-black: #6b1232;
+  --cell-border: #4a525e;
+  --cell-selected: #2f6d8e;
+  --cell-highlighted: #25404f;
+  --cell-correct: #1e4a35;
+  --cell-incorrect: #5a2126;
+  --cell-revealed: #4f3d14;
+  --clue-active: #25404f;
+  --accent: #a9d8f0;
+  --accent-hover: #cfe9f7;
+  --on-accent: #6b1232;
+  --danger: #ff9b94;
+  --button-bg: #1f2228;
+  --button-border: #323842;
+  --button-hover: #2a2e36;
   --shadow: rgba(0, 0, 0, 0.3);
+  --bar: #14161a;
+  --bar-line: #323842;
 }
 
 *,
@@ -81,6 +106,7 @@ body {
   font-family: var(--font);
   background: var(--bg);
   color: var(--fg);
+  font-weight: 500;
   line-height: 1.5;
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
@@ -97,5 +123,19 @@ input {
 
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

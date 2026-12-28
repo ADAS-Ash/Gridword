@@ -30,7 +30,6 @@
 
 .toolbar__btn:hover {
   background: var(--button-hover);
-  transform: translateY(-1px);
 }
 
 .toolbar__btn:active {
@@ -39,7 +38,7 @@
 
 .toolbar__btn--primary {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
@@ -48,13 +47,13 @@
 }
 
 .toolbar__btn--danger {
-  color: #dc3545;
-  border-color: #dc3545;
+  color: var(--danger);
+  border-color: var(--danger);
 }
 
 .toolbar__btn--danger:hover {
-  background: #dc3545;
-  color: white;
+  background: var(--danger);
+  color: var(--bg);
 }
 
 .toolbar__btn--icon {
@@ -149,8 +148,8 @@
   }
 
   .toolbar__btn {
-    padding: 6px 4px;
-    font-size: 11px;
+    padding: 10px 4px;
+    font-size: 13px;
     text-align: center;
     white-space: nowrap;
   }

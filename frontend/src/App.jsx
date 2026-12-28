@@ -93,8 +93,10 @@ function App() {
   return (
     <div className="app">
       <header className="app__header">
-        <h1 className="app__title">Gridword<span className="app__powered">by NaikLabs</span></h1>
-        <p className="app__subtitle">AI-powered puzzles on any topic</p>
+        <img className="app__logo" src="/mark.svg" alt="" width="48" height="48" />
+        <h1 className="app__title">Gridword</h1>
+        <p className="app__subtitle">A crossword about anything, in a minute.</p>
+        <span className="app__powered">by NaikLabs</span>
       </header>
 
       <div className="app__form-section">
@@ -186,7 +188,7 @@ function App() {
 
       {!crossword.puzzle && !isLoading && (
         <div className="app__empty">
-          <p>Enter a topic above and generate your first puzzle!</p>
+          <p>Pick a topic. Dinosaurs, desserts, your weird hobby. We don’t judge.</p>
         </div>
       )}
 
@@ -206,7 +208,7 @@ function App() {
           ☕ Support this project
         </a>
         <p>
-          Powered by <a href="https://naiklabs.dev" target="_blank" rel="noopener">NaikLabs</a>
+          A <a href="https://naiklabs.dev" target="_blank" rel="noopener">NaikLabs</a> project
         </p>
       </footer>
 

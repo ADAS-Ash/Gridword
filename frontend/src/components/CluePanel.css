@@ -10,8 +10,6 @@
 .clue-section__title {
   font-size: 16px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   color: var(--accent);
   margin-bottom: 8px;
   padding-bottom: 4px;
@@ -32,7 +30,7 @@
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.15s ease;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
 }
 

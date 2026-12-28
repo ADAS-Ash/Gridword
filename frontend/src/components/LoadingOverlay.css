@@ -50,21 +50,19 @@
 .loading-overlay__support {
   display: inline-block;
   padding: 10px 24px;
-  background: #ffdd00;
-  color: #1a1a1a;
+  background: var(--button-bg);
+  color: var(--fg);
+  border: 1px solid var(--button-border);
   font-weight: 700;
   font-size: 14px;
-  border-radius: 50px;
+  border-radius: var(--radius);
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
-  box-shadow: 0 4px 16px rgba(255, 221, 0, 0.2);
   animation: fadeInUp 0.5s ease 1.5s both;
   margin-top: 4px;
 }
 
 .loading-overlay__support:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(255, 221, 0, 0.4);
+  background: var(--button-hover);
 }
 
 @keyframes fadeIn {

@@ -58,8 +58,8 @@
 .topic-form__button {
   padding: 10px 24px;
   font-size: 15px;
-  font-weight: 600;
-  color: white;
+  font-weight: 700;
+  color: var(--on-accent);
   background: var(--accent);
   border: none;
   border-radius: var(--radius);
@@ -69,7 +69,6 @@
 
 .topic-form__button:hover:not(:disabled) {
   background: var(--accent-hover);
-  transform: translateY(-1px);
 }
 
 .topic-form__button:active:not(:disabled) {
@@ -89,7 +88,7 @@
 
 .topic-form__button--lucky:hover:not(:disabled) {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
 @media (max-width: 600px) {

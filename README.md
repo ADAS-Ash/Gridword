@@ -1,3 +1,5 @@
+<img src="docs/brand/icon.svg" width="96" height="96" alt="">
+
 # Gridword
 
 **A crossword about anything, in a minute.** Type any topic and get a playable, shareable
