@@ -21,8 +21,8 @@ function downloadGridAsImage(gridRef, puzzle) {
   const downWords = puzzle.words.filter(w => w.direction === 'down').sort((a, b) => a.number - b.number)
 
   const clueWidth = 340
-  const clueFont = '13px sans-serif'
-  const clueBoldFont = 'bold 15px sans-serif'
+  const clueFont = '14px "Familjen Grotesk", Arial, sans-serif'
+  const clueBoldFont = 'bold 16px "Familjen Grotesk", Arial, sans-serif'
   const lineHeight = 18
 
   const tempCanvas = document.createElement('canvas')
@@ -58,7 +58,7 @@ function downloadGridAsImage(gridRef, puzzle) {
   }
   clueHeight += 20
 
-  const brandingHeight = 36
+  const brandingHeight = 48
   const titleHeight = 50
   const footerHeight = 40
   const totalWidth = padding + gridWidth + 30 + clueWidth + padding
@@ -73,17 +73,17 @@ function downloadGridAsImage(gridRef, puzzle) {
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, totalWidth, totalHeight)
 
-  ctx.fillStyle = '#0066cc'
-  ctx.font = 'bold 16px sans-serif'
+  ctx.fillStyle = '#6b1232'
+  ctx.font = 'bold 24px "Familjen Grotesk", Arial, sans-serif'
   ctx.textAlign = 'center'
-  ctx.fillText('Gridword', totalWidth / 2, 22)
-  ctx.fillStyle = '#999999'
-  ctx.font = '11px sans-serif'
-  ctx.fillText('by NaikLabs  ·  gridword.naiklabs.dev', totalWidth / 2, 34)
+  ctx.fillText('Gridword', totalWidth / 2, 30)
+  ctx.fillStyle = '#6d5059'
+  ctx.font = '14px "Familjen Grotesk", Arial, sans-serif'
+  ctx.fillText(`by NaikLabs  ·  ${window.location.host}`, totalWidth / 2, 52)
 
   const topic = puzzle.metadata?.topic || 'Crossword'
-  ctx.fillStyle = '#1a1a2e'
-  ctx.font = 'bold 20px sans-serif'
+  ctx.fillStyle = '#3a0a1b'
+  ctx.font = 'bold 24px "Familjen Grotesk", Arial, sans-serif'
   ctx.textAlign = 'center'
   ctx.fillText(topic.charAt(0).toUpperCase() + topic.slice(1), totalWidth / 2, brandingHeight + padding + 24)
 
@@ -97,26 +97,26 @@ function downloadGridAsImage(gridRef, puzzle) {
     const y = gridY + r * cellSize
 
     const isBlack = cell.classList.contains('cell--black')
-    ctx.fillStyle = isBlack ? '#1a1a2e' : '#ffffff'
+    ctx.fillStyle = isBlack ? '#6b1232' : '#ffffff'
     ctx.fillRect(x, y, cellSize, cellSize)
 
-    ctx.strokeStyle = '#666666'
+    ctx.strokeStyle = '#6d5059'
     ctx.lineWidth = 1
     ctx.strokeRect(x, y, cellSize, cellSize)
 
     if (!isBlack) {
       const numEl = cell.querySelector('.cell__number')
       if (numEl) {
-        ctx.fillStyle = '#666666'
-        ctx.font = 'bold 10px sans-serif'
+        ctx.fillStyle = '#6d5059'
+        ctx.font = 'bold 11px "Familjen Grotesk", Arial, sans-serif'
         ctx.textAlign = 'left'
         ctx.fillText(numEl.textContent, x + 3, y + 11)
       }
 
       const letterEl = cell.querySelector('.cell__letter')
       if (letterEl?.textContent) {
-        ctx.fillStyle = '#1a1a2e'
-        ctx.font = 'bold 20px monospace'
+        ctx.fillStyle = '#3a0a1b'
+        ctx.font = 'bold 22px "Spline Sans Mono", monospace'
         ctx.textAlign = 'center'
         ctx.textBaseline = 'middle'
         ctx.fillText(letterEl.textContent, x + cellSize / 2, y + cellSize / 2 + 1)
@@ -128,13 +128,13 @@ function downloadGridAsImage(gridRef, puzzle) {
   const clueX = gridX + gridWidth + 30
   let clueY = gridY
 
-  ctx.fillStyle = '#2563eb'
+  ctx.fillStyle = '#6b1232'
   ctx.font = clueBoldFont
   ctx.textAlign = 'left'
-  ctx.fillText('ACROSS', clueX, clueY + 14)
+  ctx.fillText('Across', clueX, clueY + 14)
   clueY += 30
 
-  ctx.fillStyle = '#333333'
+  ctx.fillStyle = '#3a0a1b'
   ctx.font = clueFont
   for (const w of acrossWords) {
     const lines = wrapText(`${w.number}. ${w.clue}`, clueLineWidth)
@@ -146,12 +146,12 @@ function downloadGridAsImage(gridRef, puzzle) {
   }
 
   clueY += 16
-  ctx.fillStyle = '#2563eb'
+  ctx.fillStyle = '#6b1232'
   ctx.font = clueBoldFont
-  ctx.fillText('DOWN', clueX, clueY + 14)
+  ctx.fillText('Down', clueX, clueY + 14)
   clueY += 30
 
-  ctx.fillStyle = '#333333'
+  ctx.fillStyle = '#3a0a1b'
   ctx.font = clueFont
   for (const w of downWords) {
     const lines = wrapText(`${w.number}. ${w.clue}`, clueLineWidth)
@@ -163,11 +163,11 @@ function downloadGridAsImage(gridRef, puzzle) {
   }
 
   const footerY = totalHeight - footerHeight + 12
-  ctx.fillStyle = '#cccccc'
+  ctx.fillStyle = '#dfd3d8'
   ctx.beginPath()
   ctx.moveTo(padding, footerY - 8)
   ctx.lineTo(totalWidth - padding, footerY - 8)
-  ctx.strokeStyle = '#e0e0e0'
+  ctx.strokeStyle = '#dfd3d8'
   ctx.lineWidth = 0.5
   ctx.stroke()
 
@@ -175,10 +175,10 @@ function downloadGridAsImage(gridRef, puzzle) {
   const dateStr = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   const wordsPlaced = puzzle.metadata?.words_placed || 0
   const gridSz = puzzle.metadata?.grid_size || cols
-  ctx.fillStyle = '#999999'
-  ctx.font = '10px sans-serif'
+  ctx.fillStyle = '#6d5059'
+  ctx.font = '14px "Familjen Grotesk", Arial, sans-serif'
   ctx.textAlign = 'center'
-  ctx.fillText(`${gridSz}×${gridSz}  ·  ${wordsPlaced} words  ·  Generated ${dateStr}  ·  gridword.naiklabs.dev`, totalWidth / 2, footerY + 8)
+  ctx.fillText(`${gridSz}×${gridSz}  ·  ${wordsPlaced} words  ·  Generated ${dateStr}  ·  ${window.location.host}`, totalWidth / 2, footerY + 8)
 
   const link = document.createElement('a')
   link.download = `crossword-${(topic || 'puzzle').replace(/\s+/g, '-').toLowerCase()}.png`
@@ -234,29 +234,29 @@ export function Toolbar({
         />
       </div>
       <div className="toolbar__right">
-        <button className="toolbar__btn" onClick={onCheckWord} title="Check Word">
+        <button className="toolbar__btn" onClick={onCheckWord}>
           Check Word
         </button>
-        <button className="toolbar__btn" onClick={onRevealLetter} title="Reveal Letter">
+        <button className="toolbar__btn" onClick={onRevealLetter}>
           Reveal Letter
         </button>
-        <button className="toolbar__btn" onClick={onRevealWord} title="Reveal Word">
+        <button className="toolbar__btn" onClick={onRevealWord}>
           Reveal Word
         </button>
-        <button className="toolbar__btn" onClick={onClearWord} title="Clear Word">
+        <button className="toolbar__btn" onClick={onClearWord}>
           Clear Word
         </button>
-        <button className="toolbar__btn toolbar__btn--primary" onClick={onCheckAnswers} title="Check All">
+        <button className="toolbar__btn toolbar__btn--primary" onClick={onCheckAnswers}>
           Check All
         </button>
-        <button className="toolbar__btn toolbar__btn--danger" onClick={handleRevealAll} title="Reveal All">
+        <button className="toolbar__btn toolbar__btn--danger" onClick={handleRevealAll}>
           Reveal All
         </button>
-        <button className="toolbar__btn toolbar__btn--icon" onClick={handleDownload} title="Download as image">
+        <button className="toolbar__btn toolbar__btn--icon" onClick={handleDownload} title="Download as image" aria-label="Download as image">
           📥
         </button>
         {puzzle?.puzzle_id && (
-          <button className="toolbar__btn toolbar__btn--icon" onClick={handleShare} title={copied ? 'Link copied!' : 'Copy share link'}>
+          <button className="toolbar__btn toolbar__btn--icon" onClick={handleShare} title={copied ? 'Link copied!' : 'Copy share link'} aria-label={copied ? 'Link copied!' : 'Copy share link'}>
             {copied ? '✅' : '🔗'}
           </button>
         )}
@@ -264,13 +264,15 @@ export function Toolbar({
           className="toolbar__btn toolbar__btn--icon"
           onClick={onToggleTheme}
           title={isDark ? 'Light mode' : 'Dark mode'}
+          aria-label={isDark ? 'Light mode' : 'Dark mode'}
         >
           {isDark ? '☀️' : '🌙'}
         </button>
         <button
           className="toolbar__btn toolbar__btn--icon"
           onClick={onOpenSettings}
-          title="Settings (BYOK)"
+          title="Settings"
+          aria-label="Settings"
         >
           ⚙️
         </button>
@@ -278,7 +280,7 @@ export function Toolbar({
 
       {showRevealConfirm && (
         <div className="toolbar__confirm-overlay">
-          <div className="toolbar__confirm">
+          <div className="toolbar__confirm" role="alertdialog" aria-modal="true" aria-label="Reveal every answer?">
             <p className="toolbar__confirm-title">Giving up already?</p>
             <p className="toolbar__confirm-text">
               This will reveal every answer. Your score will be forever haunted by this moment of weakness.
@@ -286,6 +288,8 @@ export function Toolbar({
             <div className="toolbar__confirm-actions">
               <button
                 className="toolbar__btn"
+                autoFocus
+                onKeyDown={e => { if (e.key === 'Escape') setShowRevealConfirm(false) }}
                 onClick={() => setShowRevealConfirm(false)}
               >
                 No, I've got this

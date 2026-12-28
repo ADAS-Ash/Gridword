@@ -99,6 +99,8 @@ function App() {
         <span className="app__powered">by NaikLabs</span>
       </header>
 
+      <main>
+
       <div className="app__form-section">
         <TopicForm onGenerate={handleGenerate} isLoading={isLoading} />
       </div>
@@ -197,6 +199,8 @@ function App() {
           <LoadingOverlay isLoading={true} showSupport={true} />
         </div>
       )}
+
+      </main>
 
       <footer className="app__footer">
         <a

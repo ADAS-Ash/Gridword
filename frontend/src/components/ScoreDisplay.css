@@ -5,14 +5,14 @@
 }
 
 .score-display__label {
-  font-size: 13px;
+  font-size: var(--size-small);
   font-weight: 500;
   color: var(--fg-muted);
 }
 
 .score-display__value {
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: var(--size-text);
   font-weight: 700;
   color: var(--accent);
 }

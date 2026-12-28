@@ -18,8 +18,10 @@
 }
 
 .toolbar__btn {
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 14px;
-  font-size: 13px;
+  font-size: var(--size-text);
   font-weight: 500;
   background: var(--button-bg);
   border: 1px solid var(--button-border);
@@ -58,7 +60,7 @@
 
 .toolbar__btn--icon {
   padding: 6px 10px;
-  font-size: 16px;
+  font-size: var(--size-text);
 }
 
 .toolbar__confirm-overlay {
@@ -70,7 +72,6 @@
   justify-content: center;
   z-index: 100;
   animation: fadeIn 0.15s ease;
-  backdrop-filter: blur(2px);
 }
 
 .toolbar__confirm {
@@ -85,14 +86,14 @@
 }
 
 .toolbar__confirm-title {
-  font-size: 20px;
+  font-size: var(--size-heading);
   font-weight: 700;
   margin-bottom: 8px;
   color: var(--fg);
 }
 
 .toolbar__confirm-text {
-  font-size: 14px;
+  font-size: var(--size-text);
   color: var(--fg-muted);
   line-height: 1.5;
   margin-bottom: 20px;
@@ -100,7 +101,8 @@
 
 .toolbar__confirm-actions {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: flex-end;
 }
 
@@ -113,7 +115,7 @@
   padding: 8px 20px;
   border-radius: var(--radius);
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--size-text);
   color: var(--fg);
   animation: popIn 0.3s ease;
   pointer-events: none;
@@ -142,21 +144,17 @@
   }
 
   .toolbar__right {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 4px;
+    gap: 8px;
   }
 
   .toolbar__btn {
-    padding: 10px 4px;
-    font-size: 13px;
+    flex: 1 1 auto;
+    padding: 6px 10px;
     text-align: center;
-    white-space: nowrap;
   }
 
   .toolbar__btn--icon {
-    padding: 6px 4px;
-    font-size: 14px;
+    padding: 6px 10px;
   }
 
   .toolbar__confirm-actions {
