@@ -14,7 +14,7 @@ export function LoadingOverlay({ isLoading, showSupport = false }) {
           <div className="loading-spinner__cell" />
           <div className="loading-spinner__cell" />
         </div>
-        <p className="loading-overlay__text">Generating your puzzle...</p>
+        <p className="loading-overlay__text">Thinking up fiendish clues…</p>
         {showSupport && (
           <a
             className="loading-overlay__support"

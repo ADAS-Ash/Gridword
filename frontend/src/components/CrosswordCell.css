@@ -13,8 +13,8 @@
 }
 
 .cell--black {
-  background: var(--fg);
-  border-color: var(--fg);
+  background: var(--cell-black);
+  border-color: var(--cell-black);
   cursor: default;
 }
 

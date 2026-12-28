@@ -58,18 +58,17 @@
 .topic-form__button {
   padding: 10px 24px;
   font-size: 15px;
-  font-weight: 600;
-  color: white;
-  background: var(--accent);
-  border: none;
+  font-weight: 700;
+  color: var(--on-action);
+  background: var(--action);
+  border: 1px solid var(--action-line);
   border-radius: var(--radius);
   transition: background-color 0.2s ease, transform 0.1s ease;
   white-space: nowrap;
 }
 
 .topic-form__button:hover:not(:disabled) {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
+  background: var(--action-hover);
 }
 
 .topic-form__button:active:not(:disabled) {
@@ -89,7 +88,7 @@
 
 .topic-form__button--lucky:hover:not(:disabled) {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
 @media (max-width: 600px) {
